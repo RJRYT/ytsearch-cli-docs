@@ -32,29 +32,55 @@ export default function Home() {
           </Link>
         </div>
         <CodeBlock>npm install -g ytsearch-cli</CodeBlock>
-      </section>
-      <section className="terminal">
-        <div className="terminalBar">
-          <b>ytsearch-cli</b>
-          <span>● ● ●</span>
-        </div>
-        <div className="terminalBody">
-          <div>
-            <span className="prompt">$</span> ytsearch {active} "javascript
-            tutorial"
+        <aside className="heroShowcase" aria-label="Interactive channel browsing preview">
+          <div className="showcaseHeader">
+            <div className="showcaseDots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <span>YTSEARCH · INTERACTIVE</span>
+            <span className="showcaseLive">v1.2.5</span>
           </div>
-          <div className="terminalResult">
-            <strong>YTSearch CLI</strong>
-            <span>Search YouTube from your terminal</span>
-            <small>Run locally to retrieve live results.</small>
+          <div className="showcaseBody">
+            <span className="showcaseEyebrow">CHANNEL WORKSPACE</span>
+            <div className="showcaseIdentity">
+              <div className="showcaseAvatar" aria-hidden="true">
+                @
+              </div>
+              <div>
+                <strong>Explore a channel</strong>
+                <small>Metadata, videos, and playlists</small>
+              </div>
+            </div>
+            <div className="showcaseMenu" aria-label="Channel browsing options">
+              <div>
+                <span>01</span>
+                <strong>Channel details</strong>
+                <b>↵</b>
+              </div>
+              <div>
+                <span>02</span>
+                <strong>About information</strong>
+                <b>↵</b>
+              </div>
+              <div className="selected">
+                <span>03</span>
+                <strong>Browse videos</strong>
+                <b>↵</b>
+              </div>
+              <div>
+                <span>04</span>
+                <strong>View playlists</strong>
+                <b>↵</b>
+              </div>
+            </div>
+            <div className="showcaseFooter">
+              <span><i /> Arrow keys to navigate</span>
+              <Link to="/docs/interactive-mode/">Explore interactive mode →</Link>
+            </div>
           </div>
-          <div className="terminalFooter">
-            ● ready{" "}
-            <Link to={`/docs/commands/${active}/`}>
-              Open command reference →
-            </Link>
-          </div>
-        </div>
+        </aside>
       </section>
       <section className="section explorer">
         <div className="sectionHead">

@@ -3,7 +3,7 @@ import PageHero from "../components/PageHero.jsx";
 import CodeBlock from "../components/CodeBlock.jsx";
 export default function Guides() {
   return (
-    <>
+    <main className="articlePage">
       <PageHero
         eyebrow="GUIDES"
         title="Practical YTSearch CLI workflows."
@@ -41,7 +41,7 @@ export default function Guides() {
         For programmatic access to the underlying data layer, continue to{" "}
         <a href="https://ytsearch.rjryt.com">ytsearch.js</a>.
       </p>
-    </>
+    </main>
   );
 }
 function Guide({ title, text, to }) {
