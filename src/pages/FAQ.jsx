@@ -6,7 +6,7 @@ const items = [
   ],
   [
     "Which Node.js versions are supported?",
-    "YTSearch CLI v1.2.4 requires Node.js 14 or newer.",
+    "YTSearch CLI v1.2.5 requires Node.js 14 or newer.",
   ],
   [
     "Can I get JSON output?",
@@ -14,7 +14,11 @@ const items = [
   ],
   [
     "Is interactive mode available?",
-    "Yes. Run ytsearch --watch or ytsearch -w.",
+    "Yes. Run ytsearch --watch or ytsearch -w. Interactive mode includes channel metadata, About information, videos, and playlists.",
+  ],
+  [
+    "How do I fetch more than one page?",
+    "Use --all to fetch every page, --pages <n> to fetch up to n pages, or --page <n> to fetch one page. These options are mutually exclusive and work with --json.",
   ],
   [
     "What search types are supported?",

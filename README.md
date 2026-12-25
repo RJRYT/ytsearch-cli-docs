@@ -15,7 +15,7 @@ Official documentation website for **[ytsearch-cli](https://github.com/RJRYT/yts
 
 The documentation provides everything needed to install and use the CLI, including command references, options, output modes, interactive mode, JSON output, pagination, error handling, compatibility information, guides, and frequently asked questions.
 
-The current documentation covers **ytsearch-cli v1.2.4**.
+The current documentation covers **ytsearch-cli v1.2.5**.
 
 ---
 
@@ -28,6 +28,8 @@ The documentation covers the complete CLI experience:
 - YouTube search
 - Video search
 - Channel search
+- Channel metadata and About information
+- Channel videos and playlists
 - Playlist search
 - Movie search
 - Live stream search
@@ -38,6 +40,7 @@ The documentation covers the complete CLI experience:
 - JSON output
 - Interactive mode
 - Pagination
+- Language and region options
 - Error handling
 - Node.js compatibility
 - Guides
@@ -72,6 +75,30 @@ Search channels:
 ytsearch channel "freecodecamp"
 ```
 
+Browse channel data with a channel ID, `@handle`, custom URL, or full channel
+URL:
+
+```bash
+ytsearch channel-details "@GoogleDevelopers"
+ytsearch channel-about "@GoogleDevelopers"
+ytsearch channel-videos "@GoogleDevelopers"
+ytsearch channel-playlists "@GoogleDevelopers"
+```
+
+Control non-interactive pagination:
+
+```bash
+ytsearch video "javascript tutorial" --pages 3
+ytsearch playlist-videos PLxxxxxxxx --page 2
+ytsearch search "lofi hip hop" --all --json
+```
+
+`--all`, `--pages <n>`, and `--page <n>` are mutually exclusive. Search and
+playlist commands use the first page by default and do not prompt. `--pages`
+starts at page 1; `--all` and `--pages` produce an array of page results with
+`--json`. Use `--language` (`--hl`) and `--region` (`--gl`) to localize
+supported search, playlist, and channel requests.
+
 Get information about a video:
 
 ```bash
@@ -105,6 +132,10 @@ Visit the official documentation:
 - [Search](https://ytsearchcli.rjryt.com/docs/commands/search)
 - [Video](https://ytsearchcli.rjryt.com/docs/commands/video)
 - [Channel](https://ytsearchcli.rjryt.com/docs/commands/channel)
+- [Channel Details](https://ytsearchcli.rjryt.com/docs/commands/channel-details)
+- [Channel About](https://ytsearchcli.rjryt.com/docs/commands/channel-about)
+- [Channel Videos](https://ytsearchcli.rjryt.com/docs/commands/channel-videos)
+- [Channel Playlists](https://ytsearchcli.rjryt.com/docs/commands/channel-playlists)
 - [Playlist](https://ytsearchcli.rjryt.com/docs/commands/playlist)
 - [Movie](https://ytsearchcli.rjryt.com/docs/commands/movie)
 - [Live](https://ytsearchcli.rjryt.com/docs/commands/live)
@@ -154,7 +185,7 @@ For the underlying Node.js library, visit **[ytsearch.js](https://ytsearch.rjryt
 
 The documentation currently follows:
 
-**ytsearch-cli v1.2.4**
+**ytsearch-cli v1.2.5**
 
 Supported Node.js version:
 

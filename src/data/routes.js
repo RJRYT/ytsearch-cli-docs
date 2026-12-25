@@ -1,7 +1,7 @@
 export const SITE = {
   name: "YTSearch CLI",
   packageName: "ytsearch-cli",
-  version: "1.2.4",
+  version: "1.2.5",
   domain: "https://ytsearchcli.rjryt.com",
   description:
     "A command-line interface for searching YouTube videos, channels, playlists, movies, and live streams with ytsearch.js.",
@@ -25,6 +25,22 @@ const commandMeta = {
   channel: [
     "YouTube channel search from the terminal",
     "Find YouTube channels from the command line with formatted output or machine-readable JSON.",
+  ],
+  "channel-details": [
+    "YouTube channel details from the terminal",
+    "Retrieve YouTube channel metadata by channel ID, handle, custom URL, or channel URL.",
+  ],
+  "channel-about": [
+    "YouTube channel About information from the terminal",
+    "Retrieve About information for a YouTube channel by ID, handle, or URL.",
+  ],
+  "channel-videos": [
+    "YouTube channel videos from the terminal",
+    "Browse videos published by a YouTube channel using its ID, handle, or URL.",
+  ],
+  "channel-playlists": [
+    "YouTube channel playlists from the terminal",
+    "Browse playlists published by a YouTube channel using its ID, handle, or URL.",
   ],
   playlist: [
     "YouTube playlist search from the terminal",
@@ -97,9 +113,9 @@ export const routes = [
     path: "/docs/options/",
     priority: "0.8",
     changefreq: "monthly",
-    title: "YTSearch CLI Options — limit, sort, mode, json and watch",
+    title: "YTSearch CLI Options — Search, locale, pagination and output",
     description:
-      "Reference for YTSearch CLI global options including --limit, --sort, --mode, --json, and --watch with defaults and supported values.",
+      "Reference YTSearch CLI search, locale, pagination, output, and interactive flags, including --all, --pages, --page, --language, and --region.",
     type: "article",
   },
   {
@@ -126,7 +142,7 @@ export const routes = [
     changefreq: "monthly",
     title: "YTSearch CLI Interactive Mode — ytsearch --watch",
     description:
-      "Use ytsearch --watch to launch the interactive YTSearch CLI flow for searches, details, playlist videos, settings, and pagination.",
+      "Use ytsearch --watch to search interactively and browse channel metadata, About details, videos, playlists, and search settings.",
     type: "article",
   },
   {
@@ -135,7 +151,7 @@ export const routes = [
     changefreq: "monthly",
     title: "YTSearch CLI Pagination — Search and Playlist Pages",
     description:
-      "Understand next-page behavior in YTSearch CLI search and playlist commands and how pagination prompts work.",
+      "Use --all, --pages, or --page to fetch search and playlist results without prompts, including paginated JSON output.",
     type: "article",
   },
   {
@@ -171,7 +187,7 @@ export const routes = [
     changefreq: "monthly",
     title: "YTSearch CLI Changelog — Release History",
     description:
-      "Release history for YTSearch CLI, including v1.2.4, v1.2.3, v1.2.2, v1.2.1, v1.2.0, v1.1.0, and the initial release.",
+      "Release history for YTSearch CLI, including v1.2.5, v1.2.4, v1.2.3, v1.2.2, v1.2.1, v1.2.0, v1.1.0, and the initial release.",
     type: "article",
   },
   {

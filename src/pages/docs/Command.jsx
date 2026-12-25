@@ -34,7 +34,9 @@ export default function Command() {
           .map((o) => (
             <div key={o.name}>
               <code>
-                {o.short}, {o.name}
+                {o.short ? `${o.short}, ` : ""}
+                {o.name}
+                {o.aliases ? `, ${o.aliases.join(", ")}` : ""}
                 {o.value ? ` ${o.value}` : ""}
               </code>
               <span>{o.description}</span>
@@ -52,6 +54,15 @@ export default function Command() {
           The details command supports JSON output and exposes states such as
           LIVE, PRIVATE, and UNLISTED.
         </p>
+      )}
+      {c.slug.startsWith("channel-") && (
+        <>
+          <h2>Channel identifier</h2>
+          <p>
+            Provide a channel ID, <code>@handle</code>, custom URL, or full
+            YouTube channel URL. Quote handles in shells such as PowerShell.
+          </p>
+        </>
       )}
       <h2>Related documentation</h2>
       <div className="linkGrid">

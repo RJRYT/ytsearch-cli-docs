@@ -6,24 +6,37 @@ export default function Pagination() {
       <PageHero
         eyebrow="PAGINATION"
         title="Load more YouTube search and playlist results."
-        description="Search and playlist commands expose pagination through the underlying ytsearch.js page APIs and prompt when another page is available."
+        description="Fetch every available page, a bounded number of pages, or one specific page from search and playlist commands without interactive prompts."
         crumbs={[
           { label: "Docs", to: "/docs/" },
           { label: "Pagination", to: "/docs/pagination/" },
         ]}
       />
       <h2>Search pagination</h2>
-      <CodeBlock>ytsearch video "react"</CodeBlock>
+      <CodeBlock>ytsearch video "react" --pages 3</CodeBlock>
       <p>
-        When another page is available, the CLI can prompt{" "}
-        <code>Load next page?</code> and continue through the underlying{" "}
-        <code>SearchResult.nextPage()</code> flow.
+        Search commands return the first page by default and do not prompt to
+        continue. <code>--pages &lt;n&gt;</code> fetches up to{" "}
+        <code>n</code> pages beginning with page 1. Use{" "}
+        <code>--page &lt;n&gt;</code> to fetch only a specific page, or{" "}
+        <code>--all</code> to fetch every available page.
       </p>
       <h2>Playlist pagination</h2>
+      <CodeBlock>
+        ytsearch playlist-videos PL4QNnZJr8sRPEJPqe7jZnsLPTBu1E3nIY --page 2
+      </CodeBlock>
       <p>
-        The playlist-videos command uses playlist page pagination through{" "}
-        <code>PlaylistPage.nextPage()</code>. Its command-specific default limit
-        is 50.
+        Playlist commands use the same flags. The <code>--all</code>,{" "}
+        <code>--pages</code>, and <code>--page</code> options are mutually
+        exclusive. The <code>playlist-videos</code> command has a default
+        per-page limit of 50.
+      </p>
+      <h2>JSON output</h2>
+      <CodeBlock>ytsearch search "lofi hip hop" --all --json</CodeBlock>
+      <p>
+        Pagination works with <code>--json</code>. <code>--all</code> and{" "}
+        <code>--pages</code> return an array containing the page results; use{" "}
+        <code>--page</code> to select a single page.
       </p>
     </>
   );

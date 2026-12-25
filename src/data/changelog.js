@@ -1,5 +1,11 @@
 export const changelog = [
   [
+    "1.2.5",
+    "December 25, 2026",
+    "feat",
+    "Add interactive channel browsing and --all, --pages, and --page pagination controls for non-interactive search and playlist commands.",
+  ],
+  [
     "1.2.4",
     "October 11, 2026",
     "fix",
