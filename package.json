@@ -4,7 +4,7 @@
   "version": "1.2.5",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "check:build": "npm run build",

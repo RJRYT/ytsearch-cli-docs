@@ -122,10 +122,40 @@ button {
   border-radius: 9px;
 }
 .iconBtn {
+  position: relative;
   width: 38px;
   height: 38px;
   border: 1px solid var(--border);
   border-radius: 9px;
+}
+.themeIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transition:
+    opacity 220ms ease,
+    transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.sunIcon {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(0) scale(1);
+}
+.moonIcon {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(75deg) scale(0.55);
+}
+.themeToggle.isLight .sunIcon {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-75deg) scale(0.55);
+}
+.themeToggle.isLight .moonIcon {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(0) scale(1);
+}
+.mobileMenuToggle {
+  display: none;
 }
 .hero {
   max-width: 1180px;
@@ -550,6 +580,8 @@ h3 {
   position: sticky;
   top: 20px;
   align-self: start;
+}
+.desktopDocNav {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -564,8 +596,16 @@ h3 {
   background: var(--surface2);
   color: var(--text);
 }
-.sidebarGap {
-  margin-top: 25px;
+.desktopDocNav .docNavGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.desktopDocNav .docNavGroup + .docNavGroup {
+  margin-top: 21px;
+}
+.desktopDocNav .eyebrow {
+  margin: 0 10px 4px;
 }
 .docArticle {
   min-width: 0;
@@ -734,13 +774,20 @@ h3 {
 }
 @media (max-width: 850px) {
   .siteHeader {
-    gap: 15px;
-  }
-  .mainNav {
-    gap: 12px;
-  }
-  .mainNav a {
-    font-size: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 68px;
+    padding: 12px 24px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
   .homeHero {
     grid-template-columns: 1fr;
@@ -771,15 +818,7 @@ h3 {
     gap: 25px;
   }
   .docSidebar {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .docSidebar .eyebrow {
-    grid-column: 1/-1;
-  }
-  .sidebarGap {
-    margin-top: 15px;
+    display: none;
   }
   .linkGrid {
     grid-template-columns: 1fr;
@@ -794,17 +833,165 @@ h3 {
   .footerLinks {
     flex-wrap: wrap;
   }
-}
-@media (max-width: 560px) {
-  .siteHeader {
-    height: auto;
-    padding: 15px 18px;
-    flex-wrap: wrap;
+  .headerActions {
+    gap: 8px;
+  }
+  .headerActions > .githubLink {
+    display: none;
+  }
+  .mobileMenuToggle {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+  }
+  .hamburgerIcon {
+    width: 18px;
+    display: grid;
+    gap: 4px;
+  }
+  .hamburgerIcon i {
+    width: 100%;
+    height: 2px;
+    display: block;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease;
+  }
+  .mobileMenuToggle[aria-expanded="true"] .hamburgerIcon i:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .mobileMenuToggle[aria-expanded="true"] .hamburgerIcon i:nth-child(2) {
+    opacity: 0;
+  }
+  .mobileMenuToggle[aria-expanded="true"] .hamburgerIcon i:last-child {
+    transform: translateY(-6px) rotate(-45deg);
   }
   .mainNav {
-    order: 3;
-    flex-basis: 100%;
+    display: none;
+  }
+  .mobileNavOverlay {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+  }
+  .mobileNavBackdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(3, 6, 12, 0.62);
+    animation: backdropFadeIn 180ms ease-out both;
+  }
+  .mobileNavDrawer {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: min(88vw, 370px);
+    height: max-content;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    animation: drawerSlideIn 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .mobileNavHeader {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobileNavClose {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 25px;
+    line-height: 1;
+  }
+  .mobilePrimaryNav {
+    display: grid;
+    gap: 4px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobilePrimaryNav a {
+    padding: 10px 11px;
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+  }
+  .mobilePrimaryNav a:hover {
+    background: var(--surface2);
+  }
+  .drawerDocNav {
+    display: grid;
+    gap: 18px;
+    padding-top: 18px;
+  }
+  .docNavGroup {
+    display: grid;
+    gap: 3px;
+  }
+  .docNavGroup .eyebrow {
+    margin: 0 9px 5px;
+  }
+  .drawerDocNav a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 9px;
+    border-radius: 7px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .drawerDocNav a.active {
+    background: var(--surface2);
+    color: var(--text);
+  }
+  @keyframes drawerSlideIn {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes backdropFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .themeIcon,
+  .hamburgerIcon i,
+  .mobileNavDrawer,
+  .mobileNavBackdrop {
+    animation: none;
+    transition: none;
+  }
+}
+@media (max-width: 560px) {
+  .headerActions {
+    gap: 8px;
+  }
+  .siteHeader {
+    padding: 12px 18px;
   }
   .hero {
     padding: 65px 18px 50px;
@@ -835,9 +1022,6 @@ h3 {
   .terminalBody {
     padding: 20px;
     overflow: auto;
-  }
-  .docSidebar {
-    grid-template-columns: 1fr 1fr;
   }
   .pageHero h1 {
     font-size: 43px;
